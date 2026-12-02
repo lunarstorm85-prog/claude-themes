@@ -28,6 +28,20 @@ claude plugin install hangang-night --marketplace lunarstorm85-prog/claude-theme
 
 설치한 뒤 새 세션을 열면 데스크톱·모바일 앱에 테마가 적용됩니다.
 
+이미 설치했으면 최신판으로 올립니다:
+
+```
+/plugin update hangang-night
+```
+
+## 다시 적용 · 상태 확인
+
+```
+/hangang
+```
+
+테마를 다시 적용하고, 그려지지 않으면 그 이유를 한 줄로 알려 줍니다.
+
 ## 끄기
 
 ```

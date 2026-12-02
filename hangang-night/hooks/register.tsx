@@ -1,7 +1,7 @@
-import type { Register, ThemeSetArgs } from 'claude-code'
+import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { SCENE } from './scene.ts'
+import { SCENE } from './scene.js'
 
 // 한강 야경: 남색 밤하늘, 강물 위 다리 불빛 색(노랑·하늘·주황)을 강조색으로 씁니다.
 const { theme, problems } = makeColors({
@@ -29,20 +29,33 @@ const LOOK: ThemeSetArgs = {
   backdrop: { scene: 'hangang', glass: { blur: 14, tint: '#0a1022', opacity: 0.55 } },
 }
 
+async function apply($: EngineInterface) {
+  const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
+
+  if (unpainted !== undefined) {
+    $.ui.toast(unpainted)
+  }
+  const set = await $.theme.set(LOOK)
+
+  if (!set.isDrawn) {
+    $.ui.status(set.reason)
+  }
+
+  return set
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
-
-    if (unpainted !== undefined) {
-      $.ui.toast(unpainted)
-    }
-    const set = await $.theme.set(LOOK)
-
-    if (!set.isDrawn) {
-      $.ui.status(set.reason)
-    }
+    await apply($)
+    $.command.register({ name: 'hangang', description: '한강 야경 테마를 다시 적용합니다' })
 
     return next(e)
+  })
+
+  on('command.run', { command: 'hangang' }, async $ => {
+    const set = await apply($)
+
+    return { text: set.isDrawn ? '한강 야경 테마를 다시 적용했습니다.' : `테마가 그려지지 않았습니다: ${set.reason}` }
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
