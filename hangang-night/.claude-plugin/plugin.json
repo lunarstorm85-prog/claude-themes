@@ -1,1 +1,8 @@
-{ "name": "hangang-night", "version": "0.4.0", "description": "서울 한강 야경 테마: 다리 위 차량, 뜨고 지는 달, 떨어지는 별" }
+{
+  "name": "hangang-night",
+  "version": "0.4.1",
+  "description": "서울 한강 야경 테마 (입체감 판): 3D 빌딩, 원근 다리 위 차량, 반포 무지개 분수, 강물 반사, 뜨고 지는 달, 별똥별",
+  "author": {
+    "name": "lunarstorm85-prog"
+  }
+}

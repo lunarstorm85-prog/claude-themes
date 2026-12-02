@@ -1,6 +1,6 @@
 {
   "name": "claude-themes",
-  "description": "Claude 앱 테마 모음 (한강 야경 등)",
+  "description": "Claude 앱 테마 모음 (한강 야경 · 크리스마스)",
   "owner": {
     "name": "lunarstorm85-prog"
   },
@@ -8,12 +8,20 @@
     {
       "name": "hangang-night",
       "source": "./hangang-night",
-      "description": "서울 한강 야경 테마: 다리 위 차량, 뜨고 지는 달, 떨어지는 별"
+      "description": "서울 한강 야경 테마: 다리 위 차량, 뜨고 지는 달, 떨어지는 별",
+      "version": "0.4.1",
+      "author": {
+        "name": "lunarstorm85-prog"
+      }
     },
     {
       "name": "xmas",
       "source": "./xmas",
-      "description": "크리스마스 테마: 눈 내리는 밤, 반짝이는 트리, 하늘을 지나는 썰매"
+      "description": "크리스마스 테마: 눈 내리는 밤, 반짝이는 트리, 하늘을 지나는 썰매",
+      "version": "0.1.1",
+      "author": {
+        "name": "lunarstorm85-prog"
+      }
     }
   ]
 }
