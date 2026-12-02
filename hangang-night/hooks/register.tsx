@@ -26,7 +26,7 @@ const { theme, problems } = makeColors({
 const LOOK: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { scene: 'hangang', glass: { blur: 14, tint: '#0a1022', opacity: 0.55 } },
+  backdrop: { scene: 'hangang', glass: { blur: 0, tint: '#0a1022', opacity: 0.45 } },
 }
 
 async function apply($: EngineInterface) {
@@ -59,7 +59,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    if (e.surface !== 'desktop' && e.surface !== 'mobile') {
+    if (e.props.scene !== 'hangang' || (e.surface !== 'desktop' && e.surface !== 'mobile')) {
       return next(e)
     }
     const { Svg } = $.ui.resolve(e)
